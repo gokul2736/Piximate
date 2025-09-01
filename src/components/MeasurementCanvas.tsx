@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { MeasurementBox } from './MeasurementBox';
 import { cn } from '@/lib/utils';
 
@@ -22,7 +22,22 @@ export const MeasurementCanvas = ({ measurements, onMeasurementsChange }: Measur
   const [isDrawing, setIsDrawing] = useState(false);
   const [startPoint, setStartPoint] = useState({ x: 0, y: 0 });
   const [currentBox, setCurrentBox] = useState<MeasurementData | null>(null);
+  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
   const canvasRef = useRef<HTMLDivElement>(null);
+
+  // Update canvas size on resize and mount
+  useEffect(() => {
+    const updateCanvasSize = () => {
+      if (canvasRef.current) {
+        const rect = canvasRef.current.getBoundingClientRect();
+        setCanvasSize({ width: rect.width, height: rect.height });
+      }
+    };
+
+    updateCanvasSize();
+    window.addEventListener('resize', updateCanvasSize);
+    return () => window.removeEventListener('resize', updateCanvasSize);
+  }, []);
 
   const getRelativePosition = useCallback((e: React.MouseEvent) => {
     if (!canvasRef.current) return { x: 0, y: 0 };
@@ -94,10 +109,22 @@ export const MeasurementCanvas = ({ measurements, onMeasurementsChange }: Measur
 
   return (
     <div className="flex-1 relative overflow-hidden">
+      {/* Screen info overlay */}
+      <div className="absolute top-4 left-4 z-10 bg-card/90 backdrop-blur-sm border border-border rounded-lg p-3 text-sm font-mono">
+        <div className="text-muted-foreground">Screen Size:</div>
+        <div className="font-medium">
+          {window.innerWidth} × {window.innerHeight}px
+        </div>
+        <div className="text-muted-foreground mt-1">Canvas Size:</div>
+        <div className="font-medium">
+          {Math.round(canvasSize.width)} × {Math.round(canvasSize.height)}px
+        </div>
+      </div>
+
       <div 
         ref={canvasRef}
         className={cn(
-          "w-full h-full relative cursor-crosshair",
+          "w-full h-screen relative cursor-crosshair",
           "grid-background",
           "select-none"
         )}
@@ -105,6 +132,7 @@ export const MeasurementCanvas = ({ measurements, onMeasurementsChange }: Measur
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
+        style={{ minHeight: '100vh', minWidth: '100vw' }}
       >
         {/* Existing measurements */}
         {measurements.map(measurement => (

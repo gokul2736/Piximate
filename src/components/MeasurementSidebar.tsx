@@ -41,7 +41,7 @@ export const MeasurementSidebar = ({ measurements, onClearAll }: MeasurementSide
   };
 
   return (
-    <div className="w-80 bg-card border-l border-border p-6 overflow-y-auto">
+    <div className="w-80 bg-card border-l border-border p-6 overflow-y-auto fixed right-0 top-0 h-screen z-20">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-semibold">Position Finder</h2>
         <div className="flex gap-2">

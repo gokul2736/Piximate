@@ -10,7 +10,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-background">
+    <div className="min-h-screen bg-background relative">
       <MeasurementCanvas 
         measurements={measurements}
         onMeasurementsChange={setMeasurements}
