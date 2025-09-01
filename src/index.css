@@ -2,41 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Design system for visual measurement tool */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core background gradient */
+    --background: 240 20% 6%;
+    --background-secondary: 245 25% 8%;
+    --foreground: 210 40% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Cards and surfaces */
+    --card: 240 15% 12%;
+    --card-foreground: 210 40% 98%;
+    --card-border: 240 20% 18%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 240 15% 12%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 222.2 47.4% 11.2%;
+    /* Primary brand colors */
+    --primary: 260 80% 65%;
     --primary-foreground: 210 40% 98%;
+    --primary-glow: 260 90% 75%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Measurement accent colors */
+    --measurement-cyan: 180 100% 60%;
+    --measurement-purple: 270 100% 70%;
+    --measurement-green: 140 80% 60%;
+    --measurement-orange: 30 100% 65%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Secondary elements */
+    --secondary: 240 15% 15%;
+    --secondary-foreground: 210 40% 98%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: 240 10% 20%;
+    --muted-foreground: 240 5% 65%;
 
+    --accent: 180 100% 60%;
+    --accent-foreground: 240 20% 6%;
+
+    /* Status colors */
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
+    --success: 140 80% 60%;
+    --warning: 45 100% 65%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Borders and inputs */
+    --border: 240 20% 18%;
+    --input: 240 15% 15%;
+    --ring: 260 80% 65%;
 
-    --radius: 0.5rem;
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-measurement: linear-gradient(45deg, hsl(var(--measurement-cyan)), hsl(var(--measurement-purple)));
+    --gradient-background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--background-secondary)));
+
+    /* Grid and overlay */
+    --grid-color: 240 20% 15%;
+    --overlay-bg: 240 20% 6% / 0.95;
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -101,5 +125,80 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    background: var(--gradient-background);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer components {
+  /* Grid background pattern */
+  .grid-background {
+    background-image: 
+      linear-gradient(hsl(var(--grid-color)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-color)) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Measurement box styles */
+  .measurement-box {
+    position: absolute;
+    border: 2px solid;
+    background: transparent;
+    cursor: move;
+    transition: all 0.2s ease;
+  }
+
+  .measurement-box:hover {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.3);
+  }
+
+  .measurement-box.cyan {
+    border-color: hsl(var(--measurement-cyan));
+    background: hsl(var(--measurement-cyan) / 0.1);
+  }
+
+  .measurement-box.purple {
+    border-color: hsl(var(--measurement-purple));
+    background: hsl(var(--measurement-purple) / 0.1);
+  }
+
+  .measurement-box.green {
+    border-color: hsl(var(--measurement-green));
+    background: hsl(var(--measurement-green) / 0.1);
+  }
+
+  .measurement-box.orange {
+    border-color: hsl(var(--measurement-orange));
+    background: hsl(var(--measurement-orange) / 0.1);
+  }
+
+  /* Resize handles */
+  .resize-handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: hsl(var(--accent));
+    border: 1px solid hsl(var(--background));
+    border-radius: 50%;
+  }
+
+  .resize-handle.nw { top: -4px; left: -4px; cursor: nw-resize; }
+  .resize-handle.ne { top: -4px; right: -4px; cursor: ne-resize; }
+  .resize-handle.sw { bottom: -4px; left: -4px; cursor: sw-resize; }
+  .resize-handle.se { bottom: -4px; right: -4px; cursor: se-resize; }
+
+  /* Coordinate display */
+  .coordinate-label {
+    position: absolute;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: hsl(var(--foreground));
+    pointer-events: none;
+    z-index: 10;
   }
 }

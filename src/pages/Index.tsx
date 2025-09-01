@@ -1,11 +1,27 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React, { useState } from 'react';
+import { Header } from '@/components/Header';
+import { MeasurementCanvas, MeasurementData } from '@/components/MeasurementCanvas';
+import { MeasurementSidebar } from '@/components/MeasurementSidebar';
 
 const Index = () => {
+  const [measurements, setMeasurements] = useState<MeasurementData[]>([]);
+
+  const handleClearAll = () => {
+    setMeasurements([]);
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen flex flex-col bg-background">
+      <Header />
+      <div className="flex-1 flex">
+        <MeasurementCanvas 
+          measurements={measurements}
+          onMeasurementsChange={setMeasurements}
+        />
+        <MeasurementSidebar 
+          measurements={measurements}
+          onClearAll={handleClearAll}
+        />
       </div>
     </div>
   );
