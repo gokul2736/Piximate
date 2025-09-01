@@ -2,8 +2,9 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { MeasurementData } from './MeasurementCanvas';
-import { Copy, Download, Trash2 } from 'lucide-react';
+import { Copy, Download, Trash2, Sun, Moon } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTheme } from 'next-themes';
 
 interface MeasurementSidebarProps {
   measurements: MeasurementData[];
@@ -11,6 +12,8 @@ interface MeasurementSidebarProps {
 }
 
 export const MeasurementSidebar = ({ measurements, onClearAll }: MeasurementSidebarProps) => {
+  const { theme, setTheme } = useTheme();
+  
   const copyToClipboard = (data: any) => {
     navigator.clipboard.writeText(JSON.stringify(data, null, 2));
     toast('Copied to clipboard!');
@@ -40,8 +43,15 @@ export const MeasurementSidebar = ({ measurements, onClearAll }: MeasurementSide
   return (
     <div className="w-80 bg-card border-l border-border p-6 overflow-y-auto">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-semibold">Measurements</h2>
+        <h2 className="text-xl font-semibold">Position Finder</h2>
         <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </Button>
           <Button
             variant="outline"
             size="sm"

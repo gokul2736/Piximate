@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Header } from '@/components/Header';
 import { MeasurementCanvas, MeasurementData } from '@/components/MeasurementCanvas';
 import { MeasurementSidebar } from '@/components/MeasurementSidebar';
 
@@ -11,18 +10,15 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-      <div className="flex-1 flex">
-        <MeasurementCanvas 
-          measurements={measurements}
-          onMeasurementsChange={setMeasurements}
-        />
-        <MeasurementSidebar 
-          measurements={measurements}
-          onClearAll={handleClearAll}
-        />
-      </div>
+    <div className="min-h-screen flex bg-background">
+      <MeasurementCanvas 
+        measurements={measurements}
+        onMeasurementsChange={setMeasurements}
+      />
+      <MeasurementSidebar 
+        measurements={measurements}
+        onClearAll={handleClearAll}
+      />
     </div>
   );
 };
