@@ -109,19 +109,7 @@ export const MeasurementCanvas = ({ measurements, onMeasurementsChange }: Measur
 
   return (
     <div className="flex-1 relative overflow-hidden">
-      {/* Screen info overlay */}
-      <div className="absolute top-4 left-4 z-10 bg-card/90 backdrop-blur-sm border border-border rounded-lg p-3 text-sm font-mono">
-        <div className="text-muted-foreground">Screen Size:</div>
-        <div className="font-medium">
-          {window.innerWidth} × {window.innerHeight}px
-        </div>
-        <div className="text-muted-foreground mt-1">Canvas Size:</div>
-        <div className="font-medium">
-          {Math.round(canvasSize.width)} × {Math.round(canvasSize.height)}px
-        </div>
-      </div>
-
-      <div 
+      <div
         ref={canvasRef}
         className={cn(
           "w-full h-screen relative cursor-crosshair",
